@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leverage Architect — Decision Sprint</title>
+<meta name="description" content="You have capital. You have ambition. What you don't have is a clear path. The Decision Sprint changes that in 21 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black: #0a0a0a;
+    --surface: #111111;
+    --surface-2: #181818;
+    --surface-3: #222222;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15);
+    --white: #f5f2ee;
+    --white-muted: rgba(245,242,238,0.55);
+    --white-faint: rgba(245,242,238,0.18);
+    --amber: #c8922a;
+    --amber-light: #e8b04a;
+    --amber-faint: rgba(200,146,42,0.12);
+    --amber-faint-2: rgba(200,146,42,0.06);
+    --red: #c0392b;
+    --green: #1e6b3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  section { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  nav .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .wordmark {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+  }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--white-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: var(--black) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--amber-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 180px 0 120px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+
+  .hero-headline .accent {
+    color: var(--amber-light);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--white-muted);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 56px;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber);
+    color: var(--black);
+    padding: 16px 36px;
+    border-radius: 2px;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white-muted);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.2s;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+  }
+
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-proof {
+    margin-top: 80px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .proof-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--amber-light);
+  }
+
+  .proof-label {
+    font-size: 12px;
+    color: var(--white-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .proof-divider {
+    width: 1px;
+    height: 48px;
+    background: var(--border-strong);
+  }
+
+  /* ── DIAGNOSIS SECTION ── */
+  .diagnosis {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .diagnosis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .diagnosis-item {
+    background: var(--surface);
+    padding: 40px;
+    transition: background 0.2s;
+  }
+
+  .diagnosis-item:hover { background: var(--surface-2); }
+
+  .diagnosis-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .diagnosis-item h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .diagnosis-item p {
+    font-size: 15px;
+    color: var(--white-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── OFFER ── */
+  .offer {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .offer-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: start;
+  }
+
+  .offer-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    color: var(--white);
+  }
+
+  .offer-heading .accent { color: var(--amber-light); }
+
+  .offer-description {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--white-muted);
+    line-height: 1.7;
+  }
+
+  .offer-description strong { color: var(--white); font-weight: 500; }
+
+  /* ── FRAMEWORK ── */
+  .framework {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+
+  .framework-card {
+    background: var(--surface);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .framework-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .framework-card.build::before { background: var(--green); }
+  .framework-card.buy::before { background: var(--amber); }
+  .framework-card.kill::before { background: var(--red); }
+
+  .framework-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 4px 10px;
+    display: inline-block;
+    border-radius: 1px;
+  }
+
+  .build .framework-tag { color: #4ade80; background: rgba(30,107,58,0.2); }
+  .buy .framework-tag { color: var(--amber-light); background: var(--amber-faint); }
+  .kill .framework-tag { color: #f87171; background: rgba(192,57,43,0.2); }
+
+  .framework-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .build h3 { color: #4ade80; }
+  .buy h3 { color: var(--amber-light); }
+  .kill h3 { color: #f87171; }
+
+  .framework-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .framework-card li {
+    font-size: 14px;
+    color: var(--white-muted);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .framework-card li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--white-faint);
+  }
+
+  /* ── SPRINT PHASES ── */
+  .phases {
+    padding: 0 0 80px;
+  }
+
+  .phase-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .phase-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    background: var(--border);
+  }
+
+  .phase-num {
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    border-right: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .phase-days {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .phase-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--white-faint);
+  }
+
+  .phase-content {
+    background: var(--surface);
+    padding: 32px 40px;
+  }
+
+  .phase-content h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .phase-content p {
+    font-size: 15px;
+    color: var(--white-muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── INVESTMENT ── */
+  .investment {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .investment-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .investment-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 72px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .investment-left h2 span { color: var(--amber-light); }
+
+  .investment-left p {
+    font-size: 16px;
+    color: var(--white-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .price-block {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    padding: 40px;
+    margin-bottom: 32px;
+  }
+
+  .price-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-muted);
+    margin-bottom: 12px;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 0.9;
+    color: var(--amber-light);
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--white-muted);
+    margin-top: 12px;
+    font-weight: 300;
+  }
+
+  .includes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .includes-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--white-muted);
+    font-weight: 300;
+  }
+
+  .includes-item::before {
+    content: '✓';
+    color: var(--amber);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .qualifier-box {
+    background: var(--amber-faint-2);
+    border: 1px solid rgba(200,146,42,0.2);
+    padding: 24px;
+    font-size: 14px;
+    color: var(--white-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .qualifier-box strong {
+    color: var(--amber-light);
+    font-weight: 500;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 140px 0;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 100px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .cta-section h2 span { color: var(--amber-light); }
+
+  .cta-section p {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--white-muted);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .cta-disclaimer {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--white-faint);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+  }
+
+  footer .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--white-faint);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+  .delay-5 { animation-delay: 0.7s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    nav .inner { padding: 0 20px; }
+    footer .inner { padding: 0 20px; }
+
+    .hero { padding: 140px 0 80px; }
+    .hero-proof { gap: 24px; }
+
+    .diagnosis-grid { grid-template-columns: 1fr; }
+    .offer-header { grid-template-columns: 1fr; gap: 32px; }
+    .framework { grid-template-columns: 1fr; }
+    .investment-inner { grid-template-columns: 1fr; gap: 48px; }
+    .phase-row { grid-template-columns: 80px 1fr; }
+    .phase-content { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <span class="wordmark">Leverage Architect</span>
+    <div style="display:flex; align-items:center; gap:32px;">
+      <a href="#offer">The Sprint</a>
+      <a href="#investment">Investment</a>
+      <a href="#apply" class="nav-cta">Apply Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow fade-up">Decision Architecture</div>
+
+    <h1 class="hero-headline fade-up delay-1">
+      You Have<br>
+      Capital.<br>
+      <span class="accent">Not Clarity.</span>
+    </h1>
+
+    <p class="hero-sub fade-up delay-2">
+      You've done the hard part. You have resources, access, and momentum.
+      What's costing you isn't effort —
+      <strong>it's the six months you spend circling a decision that should take 21 days.</strong>
+    </p>
+
+    <div class="hero-actions fade-up delay-3">
+      <a href="#apply" class="btn-primary">
+        Apply for the Decision Sprint
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#offer" class="btn-ghost">See how it works</a>
+    </div>
+
+    <div class="hero-proof fade-up delay-4">
+      <div class="proof-item">
+        <span class="proof-num">21</span>
+        <span class="proof-label">Day Sprint</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num">1</span>
+        <span class="proof-label">Decision Locked</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num">DFY</span>
+        <span class="proof-label">Done For You</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section class="diagnosis">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+
+    <div style="margin-bottom: 48px; max-width: 640px;">
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size: clamp(40px,5vw,64px); line-height:0.95; color:var(--white); margin-bottom:20px;">
+        Decision Drag Is Costing<br>
+        <span style="color:var(--amber-light)">More Than You Think</span>
+      </h2>
+      <p style="font-size:17px; color:var(--white-muted); font-weight:300; line-height:1.7;">
+        It's not ambition. It's not talent. It's not even strategy. 
+        The founders who fall behind share one trait: they stay in the maybe too long.
+      </p>
+    </div>
+
+    <div class="diagnosis-grid">
+      <div class="diagnosis-item">
+        <div class="diagnosis-mark">Signal 01</div>
+        <h3>You're circling the same decision for months</h3>
+        <p>Every week brings new information, new angles, new reasons to wait. The decision never gets made — it just gets deferred.</p>
+      </div>
+      <div class="diagnosis-item">
+        <div class="diagnosis-mark">Signal 02</div>
+        <h3>You're building things that don't need to be built</h3>
+        <p>You create decks, frameworks, and strategies for opportunities you haven't validated. Motion without direction.</p>
+      </div>
+      <div class="diagnosis-item">
+        <div class="diagnosis-mark">Signal 03</div>
+        <h3>Capital is sitting idle while you "get ready"</h3>
+        <p>The money is there. The access is there. But the path isn't clear, so nothing moves. That gap has a real cost.</p>
+      </div>
+      <div class="diagnosis-item">
+        <div class="diagnosis-mark">Signal 04</div>
+        <h3>You have too many good options and no committed path</h3>
+        <p>Optionality feels like an asset until it becomes the reason nothing gets executed. Abundance of opportunity is its own trap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="container">
+    <div class="section-label">The Solution</div>
+
+    <div class="offer-header">
+      <h2 class="offer-heading">
+        The<br>
+        Decision<br>
+        <span class="accent">Sprint</span>
+      </h2>
+      <div>
+        <p class="offer-description" style="margin-bottom:24px;">
+          A <strong>done-for-you, 21-day engagement</strong> designed to take a high-stakes decision from unresolved ambiguity to a single committed path — with execution already in motion.
+        </p>
+        <p class="offer-description">
+          This is not a course. Not a framework to fill in yourself. Not a consultation that ends with a list of options.
+          <strong>It ends with a decision made, a direction locked, and forward motion underway.</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- FRAMEWORK -->
+    <div class="section-label" style="margin-bottom:32px;">The Framework</div>
+    <div class="framework" style="margin-bottom:80px;">
+      <div class="framework-card build">
+        <div class="framework-tag">Path 01</div>
+        <h3>Build</h3>
+        <ul>
+          <li>Asymmetric upside exists</li>
+          <li>Unfair advantage is present</li>
+          <li>Speed to first revenue is defined</li>
+          <li>Execution complexity is manageable</li>
+        </ul>
+      </div>
+      <div class="framework-card buy">
+        <div class="framework-tag">Path 02</div>
+        <h3>Buy</h3>
+        <ul>
+          <li>Leverage already exists externally</li>
+          <li>Distribution can be acquired</li>
+          <li>Deal structure creates arbitrage</li>
+          <li>Speed beats starting from zero</li>
+        </ul>
+      </div>
+      <div class="framework-card kill">
+        <div class="framework-tag">Path 03</div>
+        <h3>Kill</h3>
+        <ul>
+          <li>No clear path to revenue</li>
+          <li>Capital required exceeds access</li>
+          <li>Saturated space with no edge</li>
+          <li>Energy cost outweighs upside</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PHASES -->
+    <div class="section-label" style="margin-bottom:32px;">The 21-Day Structure</div>
+    <div class="phase-timeline">
+      <div class="phase-row">
+        <div class="phase-num">
+          <span class="phase-days">Days</span>
+          <span class="phase-number">1–3</span>
+        </div>
+        <div class="phase-content">
+          <h3>Constraint Mapping</h3>
+          <p>We inventory your real assets — skills, capital, network, time — against the decision landscape. No assumptions. No inflation. Honest inputs only.</p>
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">
+          <span class="phase-days">Days</span>
+          <span class="phase-number">4–7</span>
+        </div>
+        <div class="phase-content">
+          <h3>Opportunity Mapping</h3>
+          <p>Every viable path gets scored against speed to cash, leverage potential, and execution simplicity. Each is assigned to Build, Buy, or Kill.</p>
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">
+          <span class="phase-days">Days</span>
+          <span class="phase-number">8–10</span>
+        </div>
+        <div class="phase-content">
+          <h3>Decision Lock</h3>
+          <p>One path. No hedging. We select the direction, define the first revenue milestone, and create an irreversible commitment to move.</p>
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">
+          <span class="phase-days">Days</span>
+          <span class="phase-number">11–21</span>
+        </div>
+        <div class="phase-content">
+          <h3>Execution Sprint</h3>
+          <p>The 10-day launch window. One offer, one channel, one target. Offer live before the sprint ends. Revenue over refinement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment" id="investment">
+  <div class="container">
+    <div class="investment-inner">
+      <div class="investment-left">
+        <div class="section-label">Investment</div>
+        <h2>The Cost Of<br><span>Not Deciding</span><br>Is Higher</h2>
+        <p>
+          Six months of drift, misallocated capital, and deferred momentum is worth multiples of this engagement. 
+          One right decision — made fast, executed cleanly — changes the trajectory.
+        </p>
+        <div class="qualifier-box">
+          <strong>This is not for everyone.</strong> The Decision Sprint is for founders who already have capital allocated and a real decision on the table. If you are still building conviction around your first idea, this is not the right moment.
+        </div>
+      </div>
+
+      <div class="investment-right">
+        <div class="price-block">
+          <div class="price-label">Investment</div>
+          <div class="price-amount">$15K</div>
+          <div class="price-note">Done-for-you. 21 days. One decision locked.</div>
+        </div>
+
+        <div class="includes-list">
+          <div class="includes-item">Full constraint and opportunity audit</div>
+          <div class="includes-item">Build / Buy / Kill scoring across all viable paths</div>
+          <div class="includes-item">21-day sprint facilitation, done for you</div>
+          <div class="includes-item">Decision brief and execution plan delivered</div>
+          <div class="includes-item">10-day execution sprint with direct oversight</div>
+          <div class="includes-item">Direct access to your Leverage Architect throughout</div>
+        </div>
+
+        <a href="#apply" class="btn-primary" style="width:100%; justify-content:center;">
+          Apply for the Sprint
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="apply">
+  <div class="container">
+    <div class="section-label" style="justify-content:center; margin-bottom:32px;">Next Step</div>
+    <h2>
+      Stop Circling.<br>
+      <span>Start Moving.</span>
+    </h2>
+    <p>
+      Applications are reviewed manually. If your decision qualifies, you will hear back within 48 hours to schedule a fit call.
+    </p>
+    <a href="mailto:leveragearchitect@gmail.com?subject=Decision Sprint Application&body=Name:%0D%0ADecision on the table:%0D%0ATimeline:%0D%0ACapital available:%0D%0A" class="btn-primary" style="font-size:15px; padding:18px 48px;">
+      Submit Your Application
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="cta-disclaimer">Reviewed within 48 hours &nbsp;·&nbsp; Fit call scheduled if qualified &nbsp;·&nbsp; Limited capacity</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="inner">
+    <p>© 2025 Leverage Architect</p>
+    <p>leverage-architect.com</p>
+  </div>
+</footer>
+
+</body>
+</html>
